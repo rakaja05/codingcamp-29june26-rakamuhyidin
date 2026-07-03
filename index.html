@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER: Greeting -->
+  <header class="header">
+    <div class="header-top">
+      <div class="theme-toggle">
+        <button id="themeBtn" aria-label="Toggle dark mode">🌙 Dark Mode</button>
+      </div>
+    </div>
+
+    <div id="clock" class="clock"></div>
+    <div id="dateDisplay" class="date"></div>
+    <div id="greeting" class="greeting"></div>
+
+    <!-- Custom Name -->
+    <div class="name-section">
+      <span id="displayName" class="display-name"></span>
+      <button id="editNameBtn" class="btn-icon" aria-label="Edit name">✏️</button>
+    </div>
+    <div id="nameForm" class="name-form hidden">
+      <input type="text" id="nameInput" placeholder="Masukkan nama kamu..." maxlength="30" />
+      <button id="saveNameBtn" class="btn btn-primary">Simpan</button>
+      <button id="cancelNameBtn" class="btn btn-secondary">Batal</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="dashboard">
+
+    <!-- Focus Timer -->
+    <section class="card" id="timerCard">
+      <h2 class="card-title">⏱ Focus Timer</h2>
+
+      <div class="timer-display" id="timerDisplay">25:00</div>
+
+      <div class="timer-controls">
+        <button id="startBtn" class="btn btn-primary">Start</button>
+        <button id="stopBtn" class="btn btn-secondary">Stop</button>
+        <button id="resetBtn" class="btn btn-secondary">Reset</button>
+      </div>
+
+      <!-- Challenge: Change Pomodoro time is NOT selected, but timer is 25min default -->
+    </section>
+
+    <!-- To-Do List -->
+    <section class="card" id="todoCard">
+      <h2 class="card-title">✅ Tasks</h2>
+
+      <div class="todo-input-row">
+        <input type="text" id="taskInput" placeholder="Tambah tugas baru..." maxlength="100" />
+        <button id="addTaskBtn" class="btn btn-primary">Add</button>
+      </div>
+      <div id="duplicateMsg" class="error-msg hidden">⚠️ Tugas ini sudah ada!</div>
+
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="card" id="linksCard">
+      <h2 class="card-title">🔗 Quick Links</h2>
+
+      <div class="link-input-row">
+        <input type="text" id="linkName" placeholder="Nama link" maxlength="20" />
+        <input type="url" id="linkUrl" placeholder="https://..." />
+        <button id="addLinkBtn" class="btn btn-primary">Add Link</button>
+      </div>
+
+      <div id="linkList" class="link-list"></div>
+    </section>
+
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
